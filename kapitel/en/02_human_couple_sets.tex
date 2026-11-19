@@ -1,0 +1,205 @@
+\subsection{Human \& Couple Sets}
+\begin{definition}[Human Set]\label{sec:en:definition:human-sets}
+    \leavevmode\\
+    Let $\mathbb{H}$ be the set of humans.
+\end{definition}
+
+\begin{definition}[Human Equality Relation]\label{sec:en:definition:human-equality}
+    \leavevmode\\
+    Let $\mathbb{H}$ be  the set of humans and define $=_\mathbb{H}\subseteq\mathbb{H}\times\mathbb{H}$ as the equality relation on $\mathbb{H}$, such that for any $a,b\in\mathbb{H}$:
+    $a =_\mathbb{H} b \Longleftrightarrow a \text{ and } b \text{ are the same individual human.}$, such that:
+    $$a=_\mathbb{H} b = \{(h,h) \mid h\in\mathbb{H}\}$$
+    With the characerization of equality, sucht that:
+    $$a=_\mathbb{H} b \Longleftrightarrow \forall A\subseteq\mathbb{H}: (a\in A \Leftrightarrow b\in A).$$
+\end{definition}
+
+\begin{proposition}[The equality relation is a reflexive, symmetric, and transitive relation]\label{sec:en:proposition:human-equality}
+    \leavevmode\\    
+\end{proposition}
+
+\begin{note}
+    \leavevmode\\
+    We use $=$ instead of $=_\mathbb{H}$ for simplicity, as the context is clear.
+\end{note}
+
+\begin{corollary}
+     \leavevmode\\
+     Let $a,b\in\mathbb{H}$, then
+     $$a = b \Rightarrow P(a) = P(b),$$
+     where $P$ maps to the properties of the human.
+     Additionally, let $a,b\in\mathbb{H}$, then
+     $$P(a) = P(b) \nRightarrow a = b.$$
+     This holds true as two humans may have the same property or properties, but are not the same individual.
+\end{corollary}
+
+\begin{definition}[Couple Sets]\label{sec:en:definition:couple-sets}
+    \leavevmode\\
+    Let $\mathbb{H}$ be the set of humans, and $\mathbb{S}\subseteq\mathbb{H}$ a set of human singles.
+   
+    Let $\equiv:\;\mathbb{H}^2\times\mathbb{H}^2\rightarrow\{0,1\},\;((x,y),(u,v))\mapsto (x=u\,\land\,y=v)\,\lor\,(x=v\,\land\,y=u)$ such that
+    $(x,y)\equiv(u,v)\Longleftrightarrow(x=u\,\land\,y=v)\,\lor\,(x=v\,\land\,y=u)$.
+    
+    Let $\mathcal{H}^2:=\left\{ (x,y)\in\mathbb{H}^2 \;\middle|\; x\neq y \,\land\, (x,y)\equiv(y,x) \right\}$.
+    
+    Let $\mathcal{S}^2:=\left\{ (x,y)\in\mathbb{S}^2 \;\middle|\; x\neq y \,\land\, (x,y)\equiv(y,x) \right\}$.
+    
+    This means different people, can be arranged in whatever oder you like and are never the same.
+    
+    Therefore for $\mathcal{H}^2$ and $\mathcal{S}^2$ follows that:
+    \begin{align*}
+        (x,y)\equiv(y,x) &\nRightarrow x = y \\
+        (x,y)\equiv(y,x) &\nRightarrow(x,y)=(y,x).
+    \end{align*}
+
+    Furthermore one has $(x,y)\equiv(y,x)\land x\neq y\land (x,y)\neq(y,x)$.
+\end{definition}
+
+\begin{theorem}[Couple Identity Is an Equivalence Relation]
+    \leavevmode\\
+    Let $\mathbb{H}$ be a set and define $\forall(x,y),(u,v)\in\mathbb{H}^2$:
+    $$(x,y)\equiv(u,v) \Longleftarrow (x=u\,\land\,y=v)\,\lor\,(x=v\,\land\,y=u).$$
+    Then $\equiv$ is an equivalence relation on $\mathbb{H}^2$.
+    \begin{proof}
+        \leavevmode\\
+        \begin{enumerate}
+            \item \parbox[t]{\linewidth}{
+                Reflexivity
+
+                \medskip
+
+                Let $(x,y)\in\mathbb{H}^2$.
+
+                \medskip
+
+                Since $x=x$ and $y=y$, it follows that
+                $(x,y)\equiv(x,y)$.
+
+                \medskip
+                
+                Thus, $\equiv$ is reflexive.
+            }
+            \item \parbox[t]{\linewidth}{
+                Symmetry
+
+                \medskip
+
+                Let $(x,y),(u,v)\in\mathbb{H}^2$ and consider
+
+                \medskip
+
+                $$(x,y)\equiv(u,v)$$.
+
+                \medskip
+
+                By definition either $x=u\land y=v$ or $x=v\land y=u$.
+
+                \medskip
+
+                By the definition of equality both cases can be $u=x\land v=y$ or $u=y\land v=x$.
+
+                Hence $(u,v)\equiv(x,y)$.
+
+                \medskip
+
+                Thus, $\equiv$ is symmetric.
+            }
+            \item \parbox[t]{\linewidth}{
+                Transitivity
+
+                \medskip
+
+                Let $(x,y),(u,v),(a,b)\in\mathbb{H}^2$ and consider
+
+                \medskip
+
+                $$(x,y)\equiv(u,v) \quad \land \quad (u,v)\equiv(a,b).$$
+
+                \medskip
+
+                There are four possible combinations per equivalence:
+
+                \medskip
+
+                \begin{center}
+                    \begin{tabular}{c|c|c}
+                        \textbf{First Equivalence} &
+                        \textbf{Second Equivalence} &
+                        \textbf{Consequence} \\
+                        \hline
+                        $x=u$, $y=v$ &
+                        $u=a$, $v=b$ &
+                        $x=a$, $y=b$ \\
+
+                        $x=u$, $y=v$ &
+                        $u=b$, $v=a$ &
+                        $x=b$, $y=a$ \\
+
+                        $x=v$, $y=u$ &
+                        $u=a$, $v=b$ &
+                        $x=b$, $y=a$ \\
+
+                        $x=v$, $y=u$ &
+                        $u=b$, $v=a$ &
+                        $x=a$, $y=b$
+                    \end{tabular}
+                \end{center}
+
+                \medskip
+
+                In every case $(x=a\,\land\,y=b)\,\lor\,(x=b\,\land\,y=a)$
+
+                Hence $(x,y)\equiv(a,b)$.
+
+                \medskip
+
+                Thus, $\equiv$ is transitive.
+            }
+        \end{enumerate}
+        Since $\equiv$ is reflexive, symmetric, and transitive, it is an equivalence relation on $\mathbb{H}^2$.
+    \end{proof}
+\end{theorem}
+
+\begin{theorem}[Order Theorem]\label{sec:en:theorem:order-theorem}
+    \leavevmode\\
+    A couple preserves its identity without making the ordered tuples equal.
+    \begin{statement}
+        For every $(x,y)\in\mathcal{H}^2$:
+        $$(x,y)\equiv(y,x)\,\land\,(x,y)\neq(y,x).$$
+    \end{statement}
+    \begin{proof}
+        Let $(x,y)\in\mathcal{H}^2$. By definition $x\neq y$. Moreover:
+        $$(x,y)\equiv(y,x)$$
+        because the second disjunct in the definition of $\equiv$ is satisfied.
+        
+        Suppose, for contradiction, that
+        $$(x,y)=(y,x).$$
+        By equality of ordered pairs, $x=y$, contradicting $x\neq y$.
+        
+        Hence:
+        $$(x,y)\neq(y,x).$$
+
+        Therefore $(x,y)\equiv(y,x)\,\land\,(x,y)\neq(y,x)$.
+    \end{proof}
+\end{theorem}
+
+\begin{corollary}
+    A tuple can be identical without being equals, as an identical couple isn't contingent to the individual's order in a list. Identical couple with identical humans but different positions in the list.
+\end{corollary}
+
+\begin{theorem}[Single Set Inclusion]\label{sec:en:theorem:single-set-inclusion}
+    Since $\mathcal{S}^2$ and $\mathcal{H}^2$ emerge from $\mathbb{S}\subseteq\mathbb{H}$, the same inclusion applies for the emergent sets.
+    \begin{statement}
+        Since $\mathbb{S}\subseteq\mathbb{H}$, we have $\mathcal{S}^2\subseteq\mathcal{H}^2$.
+    \end{statement}
+    \begin{proof}
+        Let $(x,y)\in\mathcal{S}^2$.
+        
+        Then $x,y\in\mathbb{S}$, $x\neq y$, and $(x,y)\equiv(y,x)$.
+        
+        Since $\mathbb{S}\subseteq\mathbb{H}$, we have $x,y\in\mathbb{H}$. Thus $(x,y)\in\mathbb{H}^2$
+        
+        Since the conditions applied by $\mathcal{S}^2$, we have $x\neq y$, and $(x,y)\equiv(y,x)$, which is sufficient for $(x,y)\in\mathcal{H}^2$.
+
+        Therefore $\mathcal{S}^2\subseteq\mathcal{H}^2$.
+    \end{proof}
+\end{theorem}
